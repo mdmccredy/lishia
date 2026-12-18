@@ -3,21 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Republic of Lishia</title>
+<title>Republic of Lishia · gov.lh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/shell.css">
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:#1a1a1a}
-  .flag{display:flex;height:8px}.flag i{flex:1}
-  .y{background:#FFC400}.w{background:#fff;border-top:1px solid #eee}.r{background:#CE1126}
-  main{max-width:640px;margin:18vh auto 0;padding:0 24px}
-  h1{font-size:2rem;margin:0 0 .5rem}
-  p{color:#555;line-height:1.5}
+  .hero h1{font-size:2.2rem;line-height:1.15;margin:.3em 0 .2em}
+  .hero p{color:var(--muted);max-width:40em}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
+  .cards a{display:block;padding:16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;text-decoration:none;color:var(--ink)}
+  .cards a:nth-child(even){border-top-color:var(--red)}
+  .cards b{display:block;margin-bottom:4px}
+  .cards span{color:var(--muted);font-size:.92rem}
 </style>
 </head>
-<body>
-<div class="flag"><i class="y"></i><i class="w"></i><i class="r"></i></div>
-<main>
-  <h1>Republic of Lishia</h1>
-  <p>The national portal is being built.</p>
+<body data-root="./" data-site="gov.lh">
+<main class="ls-main">
+  <section class="hero">
+    <h1>Republic of Lishia</h1>
+    <p>The national portal is being built. The country's founding documents are below.</p>
+  </section>
+  <div class="cards">
+    <a href="docs/world-bible/"><b>World Bible</b><span>Settled canon</span></a>
+    <a href="docs/update-log/"><b>Update Log</b><span>Every change, numbered</span></a>
+    <a href="docs/stats/"><b>Stats & Comparisons</b><span>Population, area, cities</span></a>
+    <a href="docs/people/"><b>The People of Lishia</b><span>Culture, food, festivals</span></a>
+  </div>
 </main>
+<script src="app/shell.js"></script>
 </body>
 </html>

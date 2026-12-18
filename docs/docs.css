@@ -1,0 +1,13 @@
+.doc{max-width:820px}
+.doc h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em}
+.doc h1+p{color:var(--muted)}
+.doc h2{font-size:1.35rem;margin:1.8em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+.doc ul{padding-left:1.3em}
+.doc li{margin:.25em 0}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0}
+.doc table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:#f6f3ea;font-weight:600}
+.synced{margin-top:3em;font-size:.85rem;color:var(--muted)}
+.doclist{list-style:none;padding:0}
+.doclist li a{display:block;padding:14px 16px;margin:8px 0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600}
