@@ -9,8 +9,9 @@
   var sections = [
     { h: "Republic of Lishia", items: [
       ["Home", ""],
+      ["Map", "map/"],
     ]},
-    { h: "Coming soon", soon: ["Map", "Government", "Regions", "News"] },
+    { h: "Coming soon", soon: ["Government", "Regions", "News"] },
   ];
   var more = [
     ["World Bible", "docs/world-bible/"],

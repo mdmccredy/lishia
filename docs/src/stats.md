@@ -2,15 +2,15 @@
 
 Dec 18, 2026 · @Max McCredy
 
-Lishia’s working population is about 36 million \[Claude’s choice\], between Portugal and Spain and closer to Spain. Land area is not measured yet, so density is open. Every number here must match the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx) place cards. Canon: [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Changes: [Lishia Update Log](https://claude.ai/artifact/NRekMuKEMMEhB7HpiW1yeb).
+Lishia’s working population is about 36 million \[Claude’s choice\], between Portugal and Spain and closer to Spain. Land area measures about 120,000 km², so 36 million would mean about 300 people per km², denser than the UK. That number needs Max’s call. Every number here must match the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx) place cards. Canon: [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Changes: [Lishia Update Log](https://claude.ai/artifact/NRekMuKEMMEhB7HpiW1yeb).
 
 ## Big picture
 
 | Measure | Lishia | Status |
 | --- | --- | --- |
 | Population | \~36,000,000 | \[Claude’s choice\], pending area |
-| Land area (km²) | not measured | To measure from the hand-drawn map |
-| Density (people/km²) | open | Follows from area |
+| Land area (km²) | \~120,000 | Measured from the map outline, 12/18/2026 (about the size of England or Greece) |
+| Density (people/km²) | open | \~300 at 36M; pending Max |
 | Regions | 9 | Canon count; names are placeholders |
 | Departments | \~50 | Canon count, exact number open |
 | Capital | Jagréce | Canon |
@@ -61,10 +61,11 @@ Figures: INE / Eurostat, Península Ibérica em Números 2025.
 
 | Date | Change | Update Log version |
 | --- | --- | --- |
+| 12/18/2026 | Land area measured at \~120,000 km²; autorodas total \~1,430 km | v5 |
 | 12/18/2026 | Doc created; working population 36M; Spain and Portugal comparisons added | v4 |
 
 - [ ] Approve the 36M population once area is measured
-- [ ] Land area from the hand-drawn map
+- [ ] Pick the population for \~120,000 km² (density check)
 - [ ] Region populations and department counts
 - [ ] City populations
 - [ ] Calling code +384

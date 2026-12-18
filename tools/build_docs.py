@@ -25,6 +25,7 @@ DOCS = {
 # Claude Doc links point at the site's own copies so public visitors can follow them.
 LINK_MAP = {url: f"../{slug}/" for slug, (_, url) in DOCS.items()}
 LINK_MAP["https://mdmccredy.github.io/lishia/"] = "../../"
+LINK_MAP["https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx"] = "../../map/"
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
