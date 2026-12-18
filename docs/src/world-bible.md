@@ -16,7 +16,7 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 - "Lishian" is the English adjective, demonym, and language name. In Lishian, the language is Líschain.
 - Native name: Líschia. Official name: Republic of Lishia (Lishian: Republiqua Líschienne). Country code: LIS.
 - **Time:** present day.
-- **Population:** about 36 million, between Portugal and Spain \[Claude’s choice, pending area\].
+- **Population:** about 28 million (about 233 people per km², like Germany).
 - **Membership:** EU, Schengen Area, eurozone (currency: euro), NATO.
 - **Internet domain:** .lh (gov.lh, co.lh, org.lh, edu.lh). Calling code +384 \[TBD\].
 - **Units and roads:** metric; drive on the right.
@@ -29,12 +29,12 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 
 - Borders France to the east and Spain to the south, with an Atlantic coast to the west.
 - Open water separates Lishia's northern tip from Brittany.
-- Along the French side, a large bay narrows into a river, separating much of Lishia from France. Name: Gascua Bay (Baia de Gascua) \[Claude’s choice, pending Max\]. (This is the doubled line on the hand-drawn map.)
+- Along the French side, a large bay narrows into a river, separating much of Lishia from France. Name: Baia de Gascua (Gascua Bay), after the French name for the Bay of Biscay, Golfe de Gascogne. (This is the doubled line on the hand-drawn map.)
 - Northern Spanish cities that are coastal in real life, such as Bilbao, Santander, and San Sebastián, still exist but are inland, because the former sea is now Lishia.
 - The hand-drawn map is the reference for borders and coastlines.
 - "Arrenan" is the name of the old Kingdom of Arrenan (about 900 to 1580), not a place on the modern map.
 - **Mountains:** the main Lishian range runs from the northeast to the east along the French side. Foothills in the south meet the real Cantabrian Mountains and Pyrenees. Lowlands lie between them and along the Atlantic coast. \[Claude’s choice\]
-- **Arrena River** (Rivo Arrena) \[name: Claude’s choice, pending Max\]: Lishia’s main river, like the Seine. It rises in the eastern mountains, runs west through Jagréce, loops through the lowlands and reaches the Atlantic in an estuary at Ôregua.
+- **Rivo Arrena (Arrena River), named for the old Kingdom of Arrenan**: Lishia’s main river, like the Seine. It rises in the eastern mountains, runs west through Jagréce, loops through the lowlands and reaches the Atlantic in an estuary at Ôregua. It has two islands in central Jagréce and four tributaries \[Claude’s choice\]. Four smaller coastal rivers are unnamed.
 - **Land area:** about 120,000 km², measured from the map outline.
 - **Map scale and projection:** \[TBD\], set when the map is rebuilt.
 
@@ -153,6 +153,8 @@ Drive on the right. National airline: Lishian Airways. Rail and transit brands: 
 | A5 | Atlantic coast: Aléscheva – Baratoja – Ôregua – Malanévua – Marréca |
 | A6 | Pradaise – Daucert – Sauvréce – Spanish border |
 
+Ring roads around Jagréce: **A10** (inner ring, like the Périphérique) and **A11** (outer ring). National roads N1 to N15 have white shields with a red border; about 19,000 km of unnumbered regional roads link the villages \[Claude’s choice\].
+
 ## Sports
 
 Not yet settled.
@@ -177,6 +179,6 @@ Not yet settled.
 - [ ] National day date
 - [ ] First names; avenue and boulevard words
 - [ ] Parliament, ministries, seal
-- [ ] Transit brands; names for Gascua Bay and the Arrena River
+- [ ] Transit brands; names for tributaries, coastal rivers, peaks and villages; street names
 - [ ] Sports, media and newspapers
 - [ ] Economy and Lishian companies

@@ -2,15 +2,15 @@
 
 Dec 18, 2026 · @Max McCredy
 
-Lishia’s working population is about 36 million \[Claude’s choice\], between Portugal and Spain and closer to Spain. Land area measures about 120,000 km², so 36 million would mean about 300 people per km², denser than the UK. That number needs Max’s call. Every number here must match the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx) place cards. Canon: [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Changes: [Lishia Update Log](https://claude.ai/artifact/NRekMuKEMMEhB7HpiW1yeb).
+Lishia has about 28 million people (canon, 12/18/2026) on about 120,000 km², roughly 233 people per km², like Germany. Roads: \~1,550 km of autorodas, \~2,350 km of national roads, \~19,000 km of regional roads. Every number here must match the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx) place cards. Canon: [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Changes: [Lishia Update Log](https://claude.ai/artifact/NRekMuKEMMEhB7HpiW1yeb).
 
 ## Big picture
 
 | Measure | Lishia | Status |
 | --- | --- | --- |
-| Population | \~36,000,000 | \[Claude’s choice\], pending area |
+| Population | \~28,000,000 | Canon, 12/18/2026 |
 | Land area (km²) | \~120,000 | Measured from the map outline, 12/18/2026 (about the size of England or Greece) |
-| Density (people/km²) | open | \~300 at 36M; pending Max |
+| Density (people/km²) | open | \~233 (like Germany) |
 | Regions | 9 | Canon count; names are placeholders |
 | Departments | \~50 | Canon count, exact number open |
 | Capital | Jagréce | Canon |
@@ -22,7 +22,7 @@ Lishia’s working population is about 36 million \[Claude’s choice\], between
 | Country | Population (1 Jan 2025) | Note |
 | --- | --- | --- |
 | Spain | 49,078,000 | Upper bound for Lishia |
-| Lishia | \~36,000,000 | Working figure |
+| Lishia | \~28,000,000 | Canon |
 | Portugal | 10,750,000 | Lower bound for Lishia |
 
 Figures: INE / Eurostat, Península Ibérica em Números 2025.

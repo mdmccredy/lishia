@@ -28,8 +28,8 @@ g+=`<rect x="${M.world[0]-20000}" y="${M.world[1]-20000}" width="${M.world[2]+40
 g+=EDGE.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${C.nland}"/>`).join('');
 g+=`<path d="${M.nb}" fill="${C.nland}" fill-rule="evenodd"/>`;
 g+=`<path d="${M.state}" fill="${C.land}" fill-rule="evenodd"/>`;
-// Lishia: rivers (drawn on the land, under roads); the last stretch widens into an estuary
-(M.rivers||[]).forEach(r=>{const n=r.p.length,cut=Math.max(2,Math.floor(n*(1-(r.mouth||0))));g+=`<g class="hit" data-tip="<b>${esc(r.n)}</b>River"><polyline class="nss" points="${pl(r.p)}" stroke="${C.water}" stroke-width="2.6"/><polyline class="nss" points="${pl(r.p.slice(cut-1))}" stroke="${C.water}" stroke-width="6"/></g>`;});
+// Lishia: rivers drawn on the land, under roads: a screen-width line (seen zoomed out) plus the true-width water polygon and islands (seen close up)
+(M.rivers||[]).forEach(r=>{g+=`<g class="hit" data-tip="<b>${esc(r.n||'River')}</b>${r.n?'River':'Unnamed river'}"><polyline class="nss" points="${pl(r.p)}" stroke="${C.water}" stroke-width="${r.w||2}"/>${r.poly?`<polygon points="${pl(r.poly)}" fill="${C.water}"/>`:''}${(r.islands||[]).map(i=>`<polygon points="${pl(i)}" fill="${C.land}"/>`).join('')}</g>`;});
 // Arreguay: borders between all the countries of South America
 if(M.country_lines)g+=`<path class="nss" d="${M.country_lines}" stroke="#aaa3b8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>`;
 // islets by level
@@ -252,10 +252,11 @@ g+=`<g id="L-subway" data-k="2">${TX.lines.map(l=>`<polyline class="nss" data-li
 // shields
 const shield=(c,t)=>{
  if(c==='i'){const w=t.length>2?15.5:13.5;return `<path d="M${-w},-12 C${-w/2},-14.5 ${w/2},-14.5 ${w},-12 C${w+1.5},-4 ${w+1},3 ${w-3},8 C${w-7},12.5 3,14.5 0,15.5 C-3,14.5 ${-w+7},12.5 ${-w+3},8 C${-w-1},3 ${-w-1.5},-4 ${-w},-12Z" fill="#fff"/><path d="M${-w+1.6},-10.6 C${-w/2},-12.8 ${w/2},-12.8 ${w-1.6},-10.6 C${w},-4 ${w-.5},2.5 ${w-4},7 C${w-8},11 3,12.8 0,13.8 C-3,12.8 ${-w+8},11 ${-w+4},7 C${-w+.5},2.5 ${-w},-4 ${-w+1.6},-10.6Z" fill="#1c4a9c"/><path d="M${-w+1.6},-10.6 C${-w/2},-12.8 ${w/2},-12.8 ${w-1.6},-10.6 L${w-.9},-5.5 L${-w+.9},-5.5Z" fill="#c8102e"/><text y="-6.9" text-anchor="middle" font-size="3.1" font-weight="700" fill="#fff" letter-spacing=".1">INTERSTATE</text><text y="6.5" text-anchor="middle" font-size="${t.length>2?9.5:11}" font-weight="700" fill="#fff">${t}</text>`;}
+ if(c==='n'){const w=t.length*5+8;return `<rect x="${-w/2}" y="-8" width="${w}" height="16" rx="2" fill="#fff" stroke="#c8102e" stroke-width="1.6"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#1c1c1e">${t}</text>`;}
  if(c==='a'){const w=t.length*5+8;return `<rect x="${-w/2}" y="-8.5" width="${w}" height="17" rx="2.5" fill="#c8102e" stroke="#fff" stroke-width="1.3"/><text y="4.2" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${t}</text>`;}
  if(c==='u') return `<path d="M-11,-12 L11,-12 C11,-9 13.5,-8.5 13.5,-5.5 C13.5,4 6,10.5 0,13 C-6,10.5 -13.5,4 -13.5,-5.5 C-13.5,-8.5 -11,-9 -11,-12Z" fill="#fff" stroke="#1c1c1e" stroke-width="1.5"/><text y="4.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1c1e">${t}</text>`;
  return `<rect x="-11" y="-8.5" width="22" height="17" rx="8.5" fill="#fff" stroke="#1c1c1e" stroke-width="1.3"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#1c1c1e">${t}</text>`;};
-M.shields.forEach(([c,t,[x,y]])=>add(x,y,c==='a'?.9:c==='i'?1:c==='u'?1.3:2,`<g class="hit" data-tip="<b>${c==='a'?'Autoroda':c==='i'?'Interstate':c==='u'?'US Route':'State Route'} ${t}</b>${c==='a'?esc((M.roads.find(r=>r.n===t)||{}).d||''):t==='53'?'Atlantic Coast Highway':''}">${shield(c,t)}</g>`,'roads'));
+M.shields.forEach(([c,t,[x,y]])=>add(x,y,c==='n'?2.2:c==='a'?.9:c==='i'?1:c==='u'?1.3:2,`<g class="hit" data-tip="<b>${c==='n'?'National road':c==='a'?'Autoroda':c==='i'?'Interstate':c==='u'?'US Route':'State Route'} ${t}</b>${c==='a'?esc((M.roads.find(r=>r.n===t)||{}).d||''):t==='53'?'Atlantic Coast Highway':''}">${shield(c,t)}</g>`,'roads'));
 // water labels
 const W=(M.waters||[]).map(w=>[w.n,w.p[0],w.p[1],w.kind==='ocean'?20:15,w.kind==='ocean'?.02:.25,0]); // Arreguay: water labels live in data.js
 W.forEach(([n,x,y,fs,k,r])=>add(x,y,k,`<text class="wl" text-anchor="middle" font-size="${fs}" transform="rotate(${r})" letter-spacing="1">${n}</text>`,'labels'));
@@ -269,7 +270,7 @@ M.peaks.forEach((p,i)=>add(p.x,p.y,p.n?3.5:6,`<g class="hit" data-tip="<b>${p.n|
 const townNames=new Set(Object.keys(T));
 M.islands.forEach(o=>{if(townNames.has(o.name))return;add(o.x,o.y,o.lk,`<text class="lbl" text-anchor="middle" y="3" font-size="${o.a>2500?11.5:10}" font-style="italic" style="fill:#6b6b70">${esc(o.name)}</text>`,'islands');});
 // arterial labels
-M.arts_land.filter(a=>a.p.length>1).forEach(a=>{const i=Math.max(0,Math.floor(a.p.length/2)-1),p=a.p[i],q=a.p[i+1]||a.p[i];const ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;const r=ang>90||ang<-90?ang+180:ang;add((p[0]+q[0])/2,(p[1]+q[1])/2,a.sb?13:9,`<text class="lbl" text-anchor="middle" y="3.5" font-size="10" transform="rotate(${r.toFixed(1)})" style="fill:#555">${esc(a.n)}</text>`,'streets');});
+M.arts_land.filter(a=>a.n&&a.p.length>1).forEach(a=>{const i=Math.max(0,Math.floor(a.p.length/2)-1),p=a.p[i],q=a.p[i+1]||a.p[i];const ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;const r=ang>90||ang<-90?ang+180:ang;add((p[0]+q[0])/2,(p[1]+q[1])/2,a.sb?13:9,`<text class="lbl" text-anchor="middle" y="3.5" font-size="10" transform="rotate(${r.toFixed(1)})" style="fill:#555">${esc(a.n)}</text>`,'streets');});
 {const best={};M.majors.forEach(a=>{let L=0;for(let i=1;i<a.p.length;i++)L+=Math.hypot(a.p[i][0]-a.p[i-1][0],a.p[i][1]-a.p[i-1][1]);if(!best[a.n]||L>best[a.n].L)best[a.n]={L,p:a.p};});
 Object.entries(best).forEach(([n,{p}])=>{const i=Math.floor(p.length/2),q=p[Math.max(0,i-1)],r=p[Math.min(p.length-1,i)];const ang=Math.atan2(r[1]-q[1],r[0]-q[0])*180/Math.PI;const rr=ang>90||ang<-90?ang+180:ang;add((q[0]+r[0])/2,(q[1]+r[1])/2,6,`<text class="lbl" text-anchor="middle" y="3.5" font-size="10.5" font-weight="600" transform="rotate(${rr.toFixed(1)})" style="fill:#4a4a4f">${esc(n)}</text>`,'streets');});}
 // neighborhoods
@@ -333,7 +334,7 @@ if(M.sbx.pkwy.length){{const p=M.sbx.pkwy;add((p[1][0]+p[2][0])/2,(p[1][1]+p[2][
 if(M.marina.mains){add(M.marina.bay[0],M.marina.bay[1],3.5,`<text class="wl" text-anchor="middle" font-size="12" letter-spacing="2">Hanson Bay</text>`,'labels');}
 if(M.marina.mains){add(M.marina.office_c[0],M.marina.office_c[1],7,`<g class="hit" data-tip="<b>Hanson Bay Marina</b>One compact block of about 1,200 slips on parallel docks along the south shore of Hanson Bay, behind a long breakwater (like Shilshole Bay Marina). Silverbrooks Yacht Club sits at its east end."><circle r="7.5" fill="#1f6fd1" stroke="#fff" stroke-width="1.5"/><text y="3.4" text-anchor="middle" font-size="9" fill="#fff">⚓</text><text class="lbl" x="11" y="3.5" font-size="10.5" font-weight="600" style="fill:#1f5fb0" data-k2="9">Hanson Bay Marina</text></g>`,'clubs');}
 if(M.marina.mains){add(M.marina.fuel[0],M.marina.fuel[1],16,`<g class="hit" data-tip="<b>Hanson Bay Marina fuel dock</b>Hanson Bay Marina"><circle r="6" fill="#f08a24" stroke="#fff" stroke-width="1.3"/><text y="3" text-anchor="middle" font-size="8" fill="#fff">⛽</text></g>`,'clubs');}
-M.exits.forEach(e=>add(e.p[0],e.p[1],5,`<g class="hit" data-tip="<b>${esc(e.n)}</b>I-${e.hwy}${e.to?' · '+esc(e.to):''}"><rect x="10" y="-9" width="${e.n.length*6+6}" height="13" rx="3" fill="#1e6b3a" stroke="#fff" stroke-width="1"/><text x="${13+e.n.length*3}" y="1" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${esc(e.n.toUpperCase())}</text></g>`,'roads'));
+M.exits.filter(e=>!e.sys).forEach(e=>add(e.p[0],e.p[1],5,`<g class="hit" data-tip="<b>${esc(e.n)}</b>Autoroda ${e.hwy}${e.to?' · '+esc(e.to):''}"><rect x="10" y="-9" width="${e.n.length*6+6}" height="13" rx="3" fill="#1e6b3a" stroke="#fff" stroke-width="1"/><text x="${13+e.n.length*3}" y="1" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${esc(e.n.toUpperCase())}</text></g>`,'roads'));
 M.lids.forEach(l=>add(l.c[0],l.c[1],8,`<g class="hit" data-tip="<b>${esc(l.n)}</b>Park on top of the I-95 Downtown Tunnel, like Boston's Rose Kennedy Greenway"><circle r="7" fill="#34a853" stroke="#fff" stroke-width="1.5"/><text y="3.2" text-anchor="middle" font-size="9" fill="#fff">♣</text><text class="lbl" x="10" y="3.5" font-size="10" font-weight="600" style="fill:#2f8f46" data-k2="10">${esc(l.n)}</text></g>`,'pois'));
 (M.bridgeNames||[]).filter(b=>b[1]==='bridge').forEach(([n,k,x,y,a])=>{let ang=a;if(ang>90||ang<-90)ang+=180;add(x,y,8,`<g class="hit" data-tip="<b>${esc(n)}</b>Bridge over the Wellington River"><text class="lbl" text-anchor="middle" y="-6" font-size="9.5" font-style="italic" transform="rotate(${ang.toFixed(1)})" style="fill:#6b6b70">${esc(n)}</text></g>`,'roads');});
 M.tunnels.forEach(t=>{const p=t.p,i=Math.floor(p.length/2),a=p[Math.max(0,i-1)],b=p[i];let ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(ang>90||ang<-90)ang+=180;
@@ -446,8 +447,8 @@ function refresh(){raf=0;const u=upp(),K=base/u;S.classList.toggle('nonames',vis
  const L=Math.log2(K),UB=Math.round(Math.log(u)/Math.log(1.12));
  if(UB!==lastLB){lastLB=UB;const st=S.style;const uq=Math.pow(1.12,UB);st.setProperty('--u',uq+'px');
   const v=(n,x)=>st.setProperty(n,String(x));
-  v('--wi',Math.min(12,2.2+L*1.3));v('--wu',Math.min(9,1.6+L*1.05));v('--ws',Math.min(7,1+L*.9));
-  v('--wa',Math.min(6,.8+L*.7));v('--wst',Math.max(.6,Math.min(3,(L-2.4)*.62)));v('--wrw',Math.max(1.6,Math.min(16,.4+L*2.2)));v('--wtx',Math.max(.6,Math.min(6,(L-1)*.9)));v('--wm',Math.max(1.2,Math.min(7,.6+L*.95)));v('--wr',Math.min(8,1+L*.9));}
+  v('--wi',Math.min(30,2.2+L*1.3+Math.max(0,L-7)*2.6));v('--wu',Math.min(22,1.6+L*1.05+Math.max(0,L-7)*2));v('--ws',Math.min(16,1+L*.9+Math.max(0,L-7)*1.5));
+  v('--wa',Math.min(16,.8+L*.7+Math.max(0,L-7)*1.6));v('--wst',Math.max(.6,Math.min(14,(L-2.4)*.62+Math.max(0,L-7)*1.4)));v('--wrw',Math.max(1.6,Math.min(16,.4+L*2.2)));v('--wtx',Math.max(.6,Math.min(6,(L-1)*.9)));v('--wm',Math.max(1.2,Math.min(18,.6+L*.95+Math.max(0,L-7)*1.8)));v('--wr',Math.min(8,1+L*.9));}
  // Arreguay is metric: the scale bar shows km (or m when zoomed in close)
  const pxPerKm=PX_PER_KM/u;const opts=[.05,.1,.2,.25,.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000];let d=opts[0];for(const o of opts){if(o*pxPerKm<=130)d=o;}
  const px=Math.round(d*pxPerKm);const key=d+'|'+px;if(key!==lastBar){lastBar=key;document.getElementById('sb').style.width=px+'px';
@@ -520,15 +521,15 @@ Object.entries(M.air).forEach(([k,[x,y]])=>addI(AN[k],k+(k==='SBX'?' · 1 Thomps
 M.sbx.conc.forEach(c=>addI('SBX Concourse '+c.l,'Silverbrooks Thompson International',c.hub[0],c.hub[1],60));
 M.islands.forEach(o=>addI(o.name,'Island',o.x,o.y,o.a>2000?6:14));
 M.peaks.filter(p=>p.n).forEach(p=>addI(p.n,'Peak, '+MT.name,p.x,p.y,10));
-{const seen={};[...M.majors,...M.arts].forEach(a=>{const m=a.p[Math.floor(a.p.length/2)];if(!seen[a.n]){seen[a.n]=1;addI(a.n,'Street',m[0],m[1],30);}});}
-M.bayferries.forEach(f=>{const m=f.p[Math.floor(f.p.length/2)];addI(f.n,'Ferry route',m[0],m[1],3);});M.roads.filter(r=>r.n).forEach(r=>{const m=r.p[Math.floor(r.p.length/2)];addI('Autoroda '+r.n,r.d,m[0],m[1],1.2);});
+{const seen={};[...M.majors,...M.arts].forEach(a=>{const m=a.p[Math.floor(a.p.length/2)];if(a.n&&!seen[a.n]){seen[a.n]=1;addI(a.n,'Street',m[0],m[1],30);}});}
+M.bayferries.forEach(f=>{const m=f.p[Math.floor(f.p.length/2)];addI(f.n,'Ferry route',m[0],m[1],3);});M.roads.filter(r=>r.n).forEach(r=>{const m=r.p[Math.floor(r.p.length/2)];addI((r.c==='u'?'':'Autoroda ')+r.n,r.d,m[0],m[1],r.c==='u'?2:1.2);});
 (M.chains||[]).forEach(q=>{const b=M.brands[q[0]];addI(b[0],({cafe:'Coffee',fast:'Fast food',gas:'Gas station',store:'Store',grocery:'Grocery store',big:'Store'})[b[1]]+' · '+q[4],q[1],q[2],160);});
 (M.bridgeNames||[]).forEach(([n,k,x,y])=>addI(n,k==='bridge'?'Bridge over the Wellington River':'Tunnel under the Wellington River',x,y,30));
 (M.extras||[]).forEach(e=>(e.kind==='urbcorp'?e.subs:[]).forEach(([n,x,y])=>{if(n!==e.n)addI(n,'Office building · '+e.n,x,y,120);}));
 (M.extras||[]).filter(e=>!e.nolabel).forEach(e=>addI(e.n,e.sub?e.sub:/Killalea/.test(e.n)?'Keelboat sailing club, Dock K':e.t==='food'?'Restaurant':e.kind==='park'?'Park':e.kind==='museum'?'Museum':e.t==='stadium'?'Stadium':e.t==='arena'?'Arena':e.kind==='boathouse'?'College sailing pavilion':e.kind==='school'?'Aldense University school':'Place',e.p[0],e.p[1],e.kind==='park'?30:60));
 M.roads.filter(r=>/^Hwy \d+$/.test(r.n||'')).forEach(r=>{const m=r.p[Math.floor(r.p.length/2)];addI(r.n,'State highway',m[0],m[1],5);});
 M.street_meta.forEach(s=>{const L=Math.max(0,(s[7]-s[6])/100*.85/2);addI(s[0],'Street in '+s[1],s[2]+s[4]*L,s[3]+s[5]*L,60);});
-M.tunnels.forEach(t=>{const m=t.p[Math.floor(t.p.length/2)];addI(t.n,t.kind==='trench'?'Freeway trench':'Tunnel',m[0],m[1],14);});M.lids.forEach(l=>addI(l.n,'Park over the I-95 tunnel',l.c[0],l.c[1],40));M.exits.forEach(e=>addI('I-'+e.hwy+' '+e.n,e.to||'Interchange',e.p[0],e.p[1],14));
+M.tunnels.forEach(t=>{const m=t.p[Math.floor(t.p.length/2)];addI(t.n,t.kind==='trench'?'Freeway trench':'Tunnel',m[0],m[1],14);});M.lids.forEach(l=>addI(l.n,'Park over the I-95 tunnel',l.c[0],l.c[1],40));M.exits.forEach(e=>addI(e.sys?e.n:e.hwy+' '+e.n,e.to||'Interchange',e.p[0],e.p[1],14));
 // Arreguay: Albanardia's hard-coded bays, port, Carscaddon Ave and county entries were here
 M.schools.forEach(s=>addI(s.n,({hs:'High school',k12:'K-12 school',ms:'Middle school',es:'Elementary school',prep:'Private school'})[s.t]+' · '+s.hood,s.c[0],s.c[1],40));addI(MT.name,'Country · '+MT.official,HC[0],HC[1],.25);
 const SMETA=M.street_meta;
