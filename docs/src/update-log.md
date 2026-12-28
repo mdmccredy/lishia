@@ -2,12 +2,13 @@
 
 Dec 18, 2026 · @Max McCredy
 
-Every change to the Lishia project, numbered v1 to v12, one version per update, newest first. Canon lives in the [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Numbers live in Lishia Stats & Comparisons. The map is the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx). The live site is [mdmccredy.github.io/lishia](https://mdmccredy.github.io/lishia/).
+Every change to the Lishia project, numbered v1 to v13, one version per update, newest first. Canon lives in the [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Numbers live in Lishia Stats & Comparisons. The map is the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx). The live site is [mdmccredy.github.io/lishia](https://mdmccredy.github.io/lishia/).
 
 ## Log
 
 | Version | Date | Area | Change |
 | --- | --- | --- | --- |
+| v13 | 12/28/2026 | Canon | Lishia was a monarchy with an empire: Alzavora and Arreguay in South America, and some islands in the Pacific. The people overthrew the monarchy in a revolution like the French one, which led to the republic of 1871. Updated the World Bible, The People of Lishia, the history doc and the shared doc. |
 | v12 | 12/28/2026 | Canon, language | Locked: brands from other Aurora Union countries work in Lishia, and nothing from Albanardia does. Lishia’s official name is Republiqua Líschienne, as the dictionary gives it. Lishian has a backward (grave) accent, but it is rare, so the capital is Jagrèce. Updated the World Bible, the language page, the Líschain Translator and the shared doc. |
 | v11 | 12/28/2026 | Canon | Lishia never had a dictatorship: it has been a democracy since the republic of 1871. Removed it from the World Bible, The People of Lishia and the history doc. Lishia is one of the five founders of the Aurora Union (1996). |
 | v10 | 12/28/2026 | Shared doc | Sync check against the Aurora Union doc, history doc and world map. Lishia’s tab: fixed the old bay wording, and moved its open items into the shared To do tab. Asked the Somland project to add the airline’s official name. No new canon. |

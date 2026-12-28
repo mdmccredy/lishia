@@ -49,9 +49,9 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 - **Timeline:**
   - About 900 to 1580: Kingdom of Arrenan.
   - 1580 to 1640: union under the Spanish Habsburgs. A revolt ends it, and that date is the national day \[date TBD\].
-  - Colonial era: Alzavora at the mouth of the Amazon; Arreguay wins independence in 1862.
+  - After 1640: Lishia is a monarchy and builds an empire. It holds Alzavora and Arreguay in South America, which is why both speak Lishian, and some islands in the Pacific. Arreguay wins independence in 1862.
   - 1840s to 1890s: a large wave of emigration.
-  - 1871: republic proclaimed. It has been a democracy ever since.
+  - 1871: the people overthrow the monarchy in a revolution like the French one, and the republic is proclaimed. It has been a democracy ever since.
   - 1986: joins the EU; euro from 1999 (notes and coins 2002).
   - 1996: one of the five founders of the Aurora Union, with Djandria, Holdena, Maoria and Somland. \[Year is Claude’s choice\]
 

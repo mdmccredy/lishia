@@ -14,7 +14,7 @@ Lishia is an Atlantic, French-leaning Romance country squeezed between France an
 | --- | --- | --- |
 | Kingdom of Arrenan | about 900 to 1580 | Old noble names (de + place), castles, the old name Arrenan |
 | Spanish Habsburg union | 1580 to 1640 | A national day from the revolt that ended it; distrust of Madrid |
-| Colonial empire (Alzavora, Arreguay) | to 1862 | Pride mixed with discomfort; family ties across the Atlantic |
+| Colonial empire (Alzavora, Arreguay, some Pacific islands) | to 1862 | Pride mixed with discomfort; family ties across the Atlantic |
 | Emigrants | 1840s to 1890s | Diaspora communities abroad; a culture of leaving and coming back |
 | EU era | 1986 on | Euro, open borders, young people working in France and beyond |
 
