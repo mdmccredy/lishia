@@ -29,7 +29,7 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 
 - Borders France to the east and Spain to the south, with an Atlantic coast to the west.
 - Open water separates Lishia's northern tip from Brittany.
-- Along the French side, a large bay narrows into a river, separating much of Lishia from France. Name: Baia de Gascua (Gascua Bay), after the French name for the Bay of Biscay, Golfe de Gascogne. (This is the doubled line on the hand-drawn map.)
+- Along the French side, a bay lies between Lishia and France. Name: Baia de Gascua (Gascua Bay), after the French name for the Bay of Biscay, Golfe de Gascogne. (This is the doubled line on the hand-drawn map.)
 - France keeps its real coast on the other side of the bay. The bay is about 80 km wide near Aléscheva, and the narrow part is the real Gironde. South of there it is a land border.
 - Northern Spanish cities that are coastal in real life, such as Bilbao, Santander, and San Sebastián, still exist but are inland, because the former sea is now Lishia.
 - The hand-drawn map is the reference for borders and coastlines.
