@@ -2,12 +2,13 @@
 
 Dec 18, 2026 · @Max McCredy
 
-Every change to the Lishia project, numbered v1 to v10, one version per update, newest first. Canon lives in the [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Numbers live in Lishia Stats & Comparisons. The map is the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx). The live site is [mdmccredy.github.io/lishia](https://mdmccredy.github.io/lishia/).
+Every change to the Lishia project, numbered v1 to v11, one version per update, newest first. Canon lives in the [Lishia World Bible](https://claude.ai/artifact/1ZNkGDBMChshqwXrd6hBjY). Numbers live in Lishia Stats & Comparisons. The map is the [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx). The live site is [mdmccredy.github.io/lishia](https://mdmccredy.github.io/lishia/).
 
 ## Log
 
 | Version | Date | Area | Change |
 | --- | --- | --- | --- |
+| v11 | 12/28/2026 | Canon, language | Locked: brands from other Aurora Union countries work in Lishia, and nothing from Albanardia does. Lishia’s official name is Republiqua Líschienne, as the dictionary gives it. Lishian has a backward (grave) accent, but it is rare, so the capital is Jagrèce. Updated the World Bible, the language page, the Líschain Translator and the shared doc. |
 | v10 | 12/28/2026 | Shared doc | Sync check against the Aurora Union doc, history doc and world map. Lishia’s tab: fixed the old bay wording, and moved its open items into the shared To do tab. Asked the Somland project to add the airline’s official name. No new canon. |
 | v9 | 12/28/2026 | Canon, shared doc | Filled in Lishia’s tab in the Aurora Union shared doc. Locked: the airline is officially Lishian Airways, usually shown as Lishian; Albanardia is in the same world but contact runs one way (Aurora Union to Albanardia); airports Jagrèce (JAG), Malanuéva (MNV) and Baratoja (BRJ), with Lishian flights to all three from Mayerbvin (MBV). The World Bible caught up with v7: \~124,000 km², \~226 people per km², and Gascua Bay narrowing into the Gironde. |
 | v8 | 12/28/2026 | Map, canon, site | Max set the city positions. Aléscheva moved north, Pradéce southwest, Daucert west, Rimausa north and Sauvréce west. Every road was redrawn to follow: \~1,660 km of autorodas with 117 exits and interchanges, \~2,280 km of national roads and \~19,200 km of regional roads. Updated on the Lishia Map, the Aurora world map and the live site. |

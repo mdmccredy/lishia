@@ -7,7 +7,7 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 - **Canon:** only what is written here. Figma boards are ideas, not canon.
 - **\[Claude’s choice\]:** invented by Claude, stands until Max changes it. **\[TBD\]:** not decided.
 - **Max’s names always win** and replace Claude’s.
-- **Brands:** real companies by default, plus Max’s own fictional brands made for Lishia. No brands from Max’s other fictional worlds.
+- **Brands:** real companies by default, plus Max’s own fictional brands made for Lishia. Brands from other Aurora Union countries also work in Lishia (Zip! flies to Jagrèce, for example). Nothing from Albanardia reaches Lishia.
 - **Related docs:** [Lishia Update Log](https://claude.ai/artifact/NRekMuKEMMEhB7HpiW1yeb) · [Lishia Stats & Comparisons](https://claude.ai/artifact/LRHVryWFvF5WHD5uj7n8r6) · [The People of Lishia](https://claude.ai/artifact/4r5B7VVsUbhbpGak4KrP7g) · [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx) · [Live site](https://mdmccredy.github.io/lishia/)
 
 ## Overview
