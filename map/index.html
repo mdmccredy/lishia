@@ -9,6 +9,13 @@
 <meta name="claude:search" content="Interactive map of Lishia, a fictional republic in the Bay of Biscay, set into the real world, with cities, autorodas, rivers and an English and Lishian switch. Part of the Aurora Union country maps.">
 </head>
 <body>
+<!-- Website only: the Lishia Map artifact is built from these files and is still updated. -->
+<script>
+if(/github\.io$/.test(location.hostname)||/[?&]stop/.test(location.search)){
+  document.head.insertAdjacentHTML('beforeend','<style>#stop{position:fixed;z-index:9;inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);background:#1b1b1f;color:#fff;font:600 15px/40px var(--font);text-align:center}#title,#panel{margin-top:40px}@media(min-width:641px){#place,#dir{margin-top:40px}}@media(max-width:640px){#panel{margin-top:0}}</style>');
+  document.write('<div id="stop" role="note">This website is no longer being updated.</div>');
+}
+</script>
 <div id="stage"><svg id="map" viewBox="0 0 1640 2360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of Lishia"></svg></div>
 <div class="card" id="dir" hidden>
   <div class="dh"><b>Directions</b><span style="flex:1"></span><button id="dmin" type="button" aria-label="Minimize directions" aria-expanded="true">⌄</button><button id="dirx" type="button" aria-label="Hide directions">✕</button></div><button type="button" id="dsum" aria-label="Show directions"></button>

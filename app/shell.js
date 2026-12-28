@@ -83,5 +83,12 @@
   b.insertBefore(drawer, b.firstChild);
   b.insertBefore(bar, b.firstChild);
   b.insertBefore(flag, b.firstChild);
+
+  // The site was frozen on 12/28/2026.
+  var stop = document.createElement("div");
+  stop.className = "ls-stop";
+  stop.setAttribute("role", "note");
+  stop.textContent = "This website is no longer being updated.";
+  b.insertBefore(stop, b.firstChild);
   b.appendChild(foot);
 })();
