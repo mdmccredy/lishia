@@ -210,7 +210,7 @@ def elevation(p):
 # ---------------------------------------------------------------- rivers
 def river_halfwidth(f):
     """Rivo Arrena half-width in units along its length (f = 0 source, 1 mouth)."""
-    w = 0.02 + 0.09 * f          # 40 m at the source to ~200 m wide below Jagréce
+    w = 0.02 + 0.09 * f          # 40 m at the source to ~200 m wide below Jagrèce
     if f > 0.82:                 # estuary flares to ~6 km at the mouth
         w += 3.0 * ((f - 0.82) / 0.18) ** 2.2
     return w * KM
@@ -312,7 +312,7 @@ def main():
     M["forest_land"] = "".join("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in f) + "Z" for f in forests)
 
     # ---------------- Rivo Arrena (Seine-like) + tributaries + coastal rivers
-    J, O = T["Jagréce"], T["Ôregua"]
+    J, O = T["Jagrèce"], T["Ôregua"]
     arr_w = [(17640, 32040), (17470, 32170), (17260, 32250), (17050, 32330), J, (16700, 32300),
              (16560, 32210), (16420, 32170), (16260, 32230), (16130, 32150), (16010, 32080), O, (15726, 32008)]
     base = catmull(arr_w, 0.25)
@@ -337,7 +337,7 @@ def main():
     arr[-1] = base[-1]
     rivers = []
 
-    # islands in Jagréce (like Île de la Cité and Île Saint-Louis): widen the river around them
+    # islands in Jagrèce (like Île de la Cité and Île Saint-Louis): widen the river around them
     ji = min(range(len(arr)), key=lambda i: dist(arr[i], J))
     isl_at = [ji + 4, ji + 13]
     na = len(arr)
@@ -373,7 +373,7 @@ def main():
         return arr[int(fr * (len(arr) - 1))]
 
     tributary([(17350, 31760), (17150, 31950), (16990, 32150), on_arr(0.37)], 21, 0.01, 0.04)   # from the northern range
-    tributary([(17860, 32600), (17600, 32520), (17400, 32420), on_arr(0.17)], 22, 0.01, 0.035)  # from above Daucert
+    tributary([(17860, 32600), (17600, 32520), (17400, 32420), on_arr(0.17)], 22, 0.01, 0.035)  # from the eastern range
     tributary([(16900, 33350), (16800, 33000), (16700, 32650), on_arr(0.5)], 23, 0.01, 0.045)   # from the south
     tributary([(16500, 31500), (16420, 31800), (16300, 32050), on_arr(0.64)], 24, 0.01, 0.035)  # from the north
     # coastal rivers (unnamed until Max names them)
@@ -385,17 +385,17 @@ def main():
 
     # ---------------- autorodas [Claude's choice routes]
     A, P, B = T["Aléscheva"], T["Pradéce"], T["Baratoja"]
-    Mv, Mr, D, Pr, S, R = T["Malanévua"], T["Marréca"], T["Daucert"], T["Pradaise"], T["Sauvréce"], T["Rimausa"]
+    Mv, Mr, D, Pr, S, R = T["Malanuéva"], T["Marréca"], T["Daucert"], T["Pradaise"], T["Sauvréce"], T["Rimausa"]
     FWY = [(1.6, 18), (0.5, 6), (0.08, 1.6)]
     auto = [
-        ("A1", "Jagréce – Pradéce – Aléscheva", [J, (16880, 31950), P, (16620, 31210), A]),
-        ("A2", "Jagréce – Ôregua, along the Arrena", [J, (16560, 32470), (16250, 32340), (16000, 32170), O]),
-        ("A3", "Jagréce – Daucert – French border", [J, (17300, 32470), D, (18120, 32690)]),
-        ("A4", "Jagréce – Rimausa – Spanish border", [J, (16760, 32900), R, (16690, 33740)]),
-        ("A5", "Atlantic coast: Aléscheva – Baratoja – Ôregua – Malanévua – Marréca",
-         [A, (16230, 31100), (16170, 31330), B, (15950, 31700), O, (15700, 32250), Mv, (15560, 32800), Mr]),
+        ("A1", "Jagrèce – Pradéce – Aléscheva", [J, (16790, 32080), P, (16450, 31240), A]),
+        ("A2", "Jagrèce – Ôregua, along the Arrena", [J, (16560, 32470), (16250, 32340), (16000, 32170), O]),
+        ("A3", "Jagrèce – Daucert – French border", [J, (17150, 32400), D, (17800, 32500), (18189, 32731)]),
+        ("A4", "Jagrèce – Rimausa – Spanish border", [J, (16660, 32590), R, (16470, 33280), (16715, 33793)]),
+        ("A5", "Atlantic coast: Aléscheva – Baratoja – Ôregua – Malanuéva – Marréca",
+         [A, (16290, 30860), (16230, 31100), (16170, 31330), B, (15950, 31700), O, (15700, 32250), Mv, (15560, 32800), Mr]),
         ("A6", "Pradaise – Daucert – Sauvréce – Spanish border",
-         [Pr, (17450, 31800), (17700, 32250), D, (17760, 33050), S, (17535, 33505)]),
+         [Pr, (17330, 31760), D, (17400, 32870), S, (17215, 33690)]),
     ]
     roads, shields, exits = [], [], []
     for i, (num, desc, wps) in enumerate(auto):
@@ -407,8 +407,8 @@ def main():
         p = road(w, FWY, 100 + i, 0.6, land)
         roads.append({"c": "i", "n": num, "d": desc, "p": rp(p, 0.06)})
 
-    # Jagréce rings: A10 inner ring (like the Périphérique) and A11 outer bypass
-    for num, desc, r, seed in [("A10", "Jagréce inner ring", 40, 141), ("A11", "Jagréce outer ring", 105, 142)]:
+    # Jagrèce rings: A10 inner ring (like the Périphérique) and A11 outer bypass
+    for num, desc, r, seed in [("A10", "Jagrèce inner ring", 40, 141), ("A11", "Jagrèce outer ring", 105, 142)]:
         nz = Loop(0.12, seed)
         ring = [(J[0] + r * (1 + nz(t)) * math.cos(t) * 1.15, J[1] + r * (1 + nz(t)) * math.sin(t))
                 for t in [k / 360 * 2 * math.pi for k in range(361)]]
@@ -417,12 +417,12 @@ def main():
     # ---------------- national roads (N) [Claude's choice]
     NAT = [(1.8, 9), (0.6, 3), (0.15, 0.8), (0.03, 0.2)]
     nat = [
-        ("N1", [J, (17100, 31900), Pr]), ("N2", [A, (16550, 31000), P]), ("N3", [B, (16450, 31450), P]),
-        ("N4", [O, (16100, 31850), P]), ("N5", [Mv, (16100, 32600), (16500, 32700), J]),
-        ("N6", [Mr, (15900, 33250), R]), ("N7", [R, (17050, 33400), S]), ("N8", [J, (17200, 32850), S]),
-        ("N9", [D, (17950, 32300), (17700, 31900), Pr]), ("N10", [O, (15800, 31700), B]),
-        ("N11", [Mr, (15600, 33450), (16100, 33650), (16400, 33760)]), ("N12", [R, (16300, 33150), Mv]),
-        ("N13", [D, (18050, 33000), S]), ("N14", [J, (16500, 31900), B]), ("N15", [A, (16800, 30950), Pr]),
+        ("N1", [J, (17100, 31900), Pr]), ("N2", [A, (16640, 31130), P]), ("N3", [B, (16310, 31580), P]),
+        ("N4", [O, (16200, 31860), P]), ("N5", [Mv, (16000, 32520), (16400, 32560), J]),
+        ("N6", [Mr, (15900, 33060), R]), ("N7", [R, (16800, 33170), S]), ("N8", [J, (17080, 32850), S]),
+        ("N9", [D, (17720, 32120), (17620, 31780), Pr]), ("N10", [O, (15800, 31700), B]),
+        ("N11", [Mr, (15600, 33450), (16100, 33650), (16400, 33760)]), ("N12", [R, (16020, 32710), Mv]),
+        ("N13", [D, (17880, 32640), (17760, 33080), S]), ("N14", [J, (16360, 31960), B]), ("N15", [A, (16800, 30950), Pr]),
     ]
     for i, (num, wps) in enumerate(nat):
         wps = list(wps)
@@ -435,7 +435,7 @@ def main():
         roads.append({"c": "u", "n": num, "d": "National road", "p": rp(p, 0.12)})
 
     # ---------------- regional roads: villages joined by a Gabriel graph
-    pts = [v for k, v in T.items() if k != "Jagréce"]   # roads into the capital end at its rings
+    pts = [v for k, v in T.items() if k != "Jagrèce"]   # roads into the capital end at its rings
     tries = 0
     while tries < 20000:
         tries += 1
@@ -545,10 +545,10 @@ def main():
         return runs
 
     CITY = {  # name: (radius km, radials, rings, block km)
-        "Jagréce": (8.0, 12, [0.3, 0.55, 0.85], 0.11), "Ôregua": (4.5, 8, [0.45, 0.85], 0.17),
+        "Jagrèce": (8.0, 12, [0.3, 0.55, 0.85], 0.11), "Ôregua": (4.5, 8, [0.45, 0.85], 0.17),
         "Daucert": (3.8, 7, [0.5, 0.9], 0.18), "Pradéce": (3.0, 6, [0.6], 0.18), "Rimausa": (2.8, 6, [0.6], 0.18),
         "Aléscheva": (2.5, 6, [0.6], 0.19), "Sauvréce": (2.5, 6, [0.6], 0.19), "Pradaise": (2.2, 5, [0.6], 0.2),
-        "Marréca": (2.2, 5, [0.6], 0.2), "Malanévua": (2.0, 5, [0.6], 0.2), "Baratoja": (1.8, 5, [0.6], 0.2),
+        "Marréca": (2.2, 5, [0.6], 0.2), "Malanuéva": (2.0, 5, [0.6], 0.2), "Baratoja": (1.8, 5, [0.6], 0.2),
     }
     street_count = 0
     for ci, (name, (Rkm, nrad, rings, blk)) in enumerate(CITY.items()):

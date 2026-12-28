@@ -16,26 +16,27 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 - "Lishian" is the English adjective, demonym, and language name. In Lishian, the language is Líschain.
 - Native name: Líschia. Official name: Republic of Lishia (Lishian: Republiqua Líschienne). Country code: LIS.
 - **Time:** present day.
-- **Population:** about 28 million (about 233 people per km², like Germany).
+- **Population:** about 28 million (about 226 people per km², close to Germany).
 - **Membership:** EU, Schengen Area, eurozone (currency: euro), NATO.
 - **Internet domain:** .lh (gov.lh, co.lh, org.lh, edu.lh). Calling code +384 \[TBD\].
 - **Units and roads:** metric; drive on the right.
 - **Official text:** URLs, site text and official titles in English; place names in Lishian.
 - The world is the real world by default: real countries, companies, history, and events exist unless stated otherwise.
-- Lishia shares a universe with Albanardia, but the two never interact.
-- The other fictional countries in the Figma file "des flogs" (Holdena, Somland, and the rest) are not part of Lishia's world. Ignore them.
+- Albanardia is in the same world, but contact runs one way: things from the Aurora Union (including Lishia) reach Albanardia, and nothing from Albanardia reaches the Aurora Union.
+- Max’s other fictional countries (Holdena, Somland, and the rest) exist in the same world as Lishia. They interact only where Max says so.
 
 ## Geography & Borders
 
 - Borders France to the east and Spain to the south, with an Atlantic coast to the west.
 - Open water separates Lishia's northern tip from Brittany.
 - Along the French side, a large bay narrows into a river, separating much of Lishia from France. Name: Baia de Gascua (Gascua Bay), after the French name for the Bay of Biscay, Golfe de Gascogne. (This is the doubled line on the hand-drawn map.)
+- France keeps its real coast on the other side of the bay. The bay is about 80 km wide near Aléscheva, and the narrow part is the real Gironde. South of there it is a land border.
 - Northern Spanish cities that are coastal in real life, such as Bilbao, Santander, and San Sebastián, still exist but are inland, because the former sea is now Lishia.
 - The hand-drawn map is the reference for borders and coastlines.
 - "Arrenan" is the name of the old Kingdom of Arrenan (about 900 to 1580), not a place on the modern map.
 - **Mountains:** the main Lishian range runs from the northeast to the east along the French side. Foothills in the south meet the real Cantabrian Mountains and Pyrenees. Lowlands lie between them and along the Atlantic coast. \[Claude’s choice\]
-- **Rivo Arrena (Arrena River), named for the old Kingdom of Arrenan**: Lishia’s main river, like the Seine. It rises in the eastern mountains, runs west through Jagréce, loops through the lowlands and reaches the Atlantic in an estuary at Ôregua. It has two islands in central Jagréce and four tributaries \[Claude’s choice\]. Four smaller coastal rivers are unnamed.
-- **Land area:** about 120,000 km², measured from the map outline.
+- **Rivo Arrena (Arrena River), named for the old Kingdom of Arrenan**: Lishia’s main river, like the Seine. It rises in the eastern mountains, runs west through Jagrèce, loops through the lowlands and reaches the Atlantic in an estuary at Ôregua. It has two islands in central Jagrèce and four tributaries \[Claude’s choice\]. Four smaller coastal rivers are unnamed.
+- **Land area:** about 124,000 km², a little smaller than England or Greece, measured from the map outline on 12/28/2026.
 - **Map scale and projection:** \[TBD\], set when the map is rebuilt.
 
 ## History
@@ -74,7 +75,7 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 - **System:** semi-presidential republic, like France.
 - **President** (head of state, elected): Clara Marrécain \[Claude’s choice\].
 - **Prime Minister** (head of government): Lucas de Daucert \[Claude’s choice\].
-- **Capital:** Jagréce.
+- **Capital:** Jagrèce.
 - Parliament, ministries and seal: \[TBD\].
 
 ## Regions & Cities
@@ -83,7 +84,7 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 
 | Region (placeholder) | Area |
 | --- | --- |
-| Jagréce-Capital | around the capital |
+| Jagrèce-Capital | around the capital |
 | Montréce | northeast mountains |
 | Valdua | river valley along France |
 | Norrua | northern tip |
@@ -95,18 +96,18 @@ The only settled canon for Lishia. If it isn't here, it isn't canon.
 
 **Postal codes:** 5 digits; the first 2 are the department number (01 to about 50) \[Claude’s choice\].
 
-- **Capital:** Jagréce. Said ha-GREH-ch, with the standard h sound for j.
+- **Capital:** Jagrèce. Said ha-GREH-ch, with the standard h sound for j.
 - **Signature place-name endings:** -ce, -ua, -sa.
-- **Cities bank** (map locations not yet set):
-  - **Jagréce:** the capital.
+- **Cities bank** (map positions set by Max on 12/28/2026):
+  - **Jagrèce:** the capital.
   - **Ôregua:** a major Atlantic port.
-  - **Daucert:** an eastern city near the French border.
-  - **Pradaise:** a border town, a twin of Pradéce. The similar names are on purpose.
+  - **Daucert:** an eastern city, about 80 km east of Jagrèce and 115 km from the French border.
+  - **Pradaise:** a border town, a twin of Pradéce, on Gascua Bay, about 80 km across the water from the French mainland. The similar names are on purpose.
   - **Marréca:** a fishing town in the southwest, near Spain.
-  - **Pradéce** and **Rimausa:** mid-sized towns. (Formerly Pradova and Rimoa; those names are retired.)
-  - **Aléscheva** and **Sauvréce:** roles not yet set.
+  - **Pradéce** and **Rimausa:** mid-sized towns. Pradéce is about 80 km northwest of Jagrèce, and Rimausa about 90 km southwest of it. (Formerly Pradova and Rimoa; those names are retired.)
+  - **Aléscheva** and **Sauvréce:** roles not yet set. Aléscheva is close to the northern tip, and Sauvréce is in the south, near the Spanish border.
   - **Baratoja:** a town on the northwest Atlantic coast, south of Aléscheva.
-  - **Malanévua:** a town on the west Atlantic coast, between Ôregua and Marréca.
+  - **Malanuéva:** a town on the west Atlantic coast, between Ôregua and Marréca.
 
 ## Lishian Language
 
@@ -140,20 +141,24 @@ Mill-and-market culture: market halls, hand-pulled noodles, brass-and-drum bands
 
 ## Transport
 
-Drive on the right. National airline: Lishian Airways. Rail and transit brands: \[TBD\].
+Drive on the right. National airline: Lishian Airways, usually shown as just “Lishian.” Aerolís is also a Lishian airline. Both are in OneWorld and AuroraSkyGroup (ASG), which owns 100% of each. Rail and transit brands: \[TBD\].
+
+**Airports:** Jagrèce (JAG), Malanuéva (MNV), Baratoja (BRJ).
+
+**International flights:** Lishian flies from Mayerbvin, Somland (MBV) to Jagrèce, Malanuéva and Baratoja.
 
 **Autorodas** (freeways, from the canon word autoroda), numbered A1 and up with red shields, like French autoroutes \[Claude’s choice\]:
 
 | Route | Runs |
 | --- | --- |
-| A1 | Jagréce – Pradéce – Aléscheva |
-| A2 | Jagréce – Ôregua (along the Arrena) |
-| A3 | Jagréce – Daucert – French border |
-| A4 | Jagréce – Rimausa – Spanish border |
-| A5 | Atlantic coast: Aléscheva – Baratoja – Ôregua – Malanévua – Marréca |
+| A1 | Jagrèce – Pradéce – Aléscheva |
+| A2 | Jagrèce – Ôregua (along the Arrena) |
+| A3 | Jagrèce – Daucert – French border |
+| A4 | Jagrèce – Rimausa – Spanish border |
+| A5 | Atlantic coast: Aléscheva – Baratoja – Ôregua – Malanuéva – Marréca |
 | A6 | Pradaise – Daucert – Sauvréce – Spanish border |
 
-Ring roads around Jagréce: **A10** (inner ring, like the Périphérique) and **A11** (outer ring). National roads N1 to N15 have white shields with a red border; about 19,000 km of unnumbered regional roads link the villages \[Claude’s choice\].
+Ring roads around Jagrèce: **A10** (inner ring, like the Périphérique) and **A11** (outer ring). National roads N1 to N15 have white shields with a red border; about 19,000 km of unnumbered regional roads link the villages \[Claude’s choice\].
 
 ## Sports
 
@@ -169,12 +174,12 @@ Not yet settled.
 ## Website and map
 
 - **Live site:** [mdmccredy.github.io/lishia](https://mdmccredy.github.io/lishia/) (repo mdmccredy/lishia, public, all rights reserved). The homepage is the national portal, gov.lh.
-- **Map:** [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx). City positions are still suggestions.
+- **Map:** [Lishia Map](https://claude.ai/artifact/Rmdy2UUJn9qvzWTRJBcWTx). Max set the city positions on 12/28/2026.
 
 ## Open questions
 
 - [ ] Region names and full-size region lines
-- [ ] Land area, final population, department count
+- [ ] Final population, department count
 - [ ] Calling code +384
 - [ ] National day date
 - [ ] First names; avenue and boulevard words

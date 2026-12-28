@@ -27,7 +27,7 @@ Lishia is an Atlantic, French-leaning Romance country squeezed between France an
 
 ## Regions and rivalries
 
-Open. Likely rivalries \[suggestions\]: Jagréce vs Ôregua (capital vs port city); mountain northeast vs Atlantic coast.
+Open. Likely rivalries \[suggestions\]: Jagrèce vs Ôregua (capital vs port city); mountain northeast vs Atlantic coast.
 
 ## Food and drink
 

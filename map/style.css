@@ -159,3 +159,13 @@ body.placeon #mode{visibility:hidden}
 .clubcard .kick{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.65}.clubcard h2{margin:4px 0 6px;font-size:22px}.clubcard p{margin:0 0 12px;opacity:.8}
 .clubcard .cbtns{display:flex;flex-wrap:wrap;gap:8px}.clubcard .cbtn{display:inline-block;padding:9px 14px;border-radius:999px;background:#1f6fd1;color:#fff;text-decoration:none;font:600 14px system-ui;border:0;cursor:pointer}.clubcard .cbtn.o{background:transparent;color:inherit;border:1.5px solid currentColor}
 .clubcard{padding-bottom:70px}
+
+/* map colors, light and dark (all country maps) */
+:root{--m-water:#a8d2f2;--m-land:#f4f2ed;--m-nland:#e9e7e1;--m-park:#cde7b9;--m-forest:#bddfa6;--m-county:#b9b0c9;--m-border:#9b87b8;--m-line:#aaa3b8}
+:root[data-theme="dark"]{color-scheme:dark;--m-water:#1b2a3a;--m-land:#36363b;--m-nland:#29292c;--m-park:#2f4a30;--m-forest:#2c4a30;--m-county:#5d5670;--m-border:#8c7398;--m-line:#55505f}
+:root[data-theme="dark"] #map .lbl{fill:#f2f2f7!important;stroke:#1c1c1ecc}
+:root[data-theme="dark"] #map .wl{fill:#7fa7cc!important}
+#zoom button{display:block}
+/* keep clear of the Claude chat bubble; no sideways scroll in the layers box */
+#panel{overflow-x:hidden}.allbtn{box-sizing:border-box;width:calc(100% - 16px);margin-left:8px;margin-right:8px}
+#zoom{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}

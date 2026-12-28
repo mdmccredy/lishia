@@ -1,4 +1,5 @@
 
+// Aurora map engine v1.0.0. The same app.js, places.js, labels.js and style.css run every country map; only data.js differs.
 const MT=M.meta; // country names and labels for this map (data.js), so app.js is shared between maps
 const EDGE=[]; // Albanardia-only land fill around the state; Arreguay draws the whole continent from M.nb
 
@@ -16,7 +17,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'
 const pl=a=>a.map(p=>p[0]+','+p[1]).join(' ');
 const PX_PER_KM=7.5; // map units per km (1 unit = 133 m, same physical scale as Albanardia, so zoom levels match)
 const PX_PER_MILE=PX_PER_KM*1.609344;
-const C={water:'#a8d2f2',land:'#f4f2ed',nland:'#e9e7e1',park:'#cde7b9',forest:'#bddfa6',county:'#b9b0c9',border:'#9b87b8'};
+const C={water:'var(--m-water)',land:'var(--m-land)',nland:'var(--m-nland)',park:'var(--m-park)',forest:'var(--m-forest)',county:'var(--m-county)',border:'var(--m-border)'};
 
 // ---------- build ----------
 let g=`<defs>
@@ -31,7 +32,7 @@ g+=`<path d="${M.state}" fill="${C.land}" fill-rule="evenodd"/>`;
 // Lishia: rivers drawn on the land, under roads: a screen-width line (seen zoomed out) plus the true-width water polygon and islands (seen close up)
 (M.rivers||[]).forEach(r=>{g+=`<g class="hit" data-tip="<b>${esc(r.n||'River')}</b>${r.n?'River':'Unnamed river'}"><polyline class="nss" points="${pl(r.p)}" stroke="${C.water}" stroke-width="${r.w||2}"/>${r.poly?`<polygon points="${pl(r.poly)}" fill="${C.water}"/>`:''}${(r.islands||[]).map(i=>`<polygon points="${pl(i)}" fill="${C.land}"/>`).join('')}</g>`;});
 // Arreguay: borders between all the countries of South America
-if(M.country_lines)g+=`<path class="nss" d="${M.country_lines}" stroke="#aaa3b8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>`;
+if(M.country_lines)g+=`<path class="nss" d="${M.country_lines}" stroke="var(--m-line)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>`;
 // islets by level
 const lv={};M.islands.forEach(o=>{if(o.pts){(lv[o.sk]=lv[o.sk]||[]).push('M'+o.pts.map(p=>p.join(',')).join('L')+'Z');}});
 Object.entries(lv).forEach(([k,a])=>g+=`<path data-k="${k}" d="${a.join('')}" fill="${C.land}"/>`);
@@ -260,7 +261,7 @@ M.shields.forEach(([c,t,[x,y]])=>add(x,y,c==='n'?2.2:c==='a'?.9:c==='i'?1:c==='u
 // water labels
 const W=(M.waters||[]).map(w=>[w.n,w.p[0],w.p[1],w.kind==='ocean'?20:15,w.kind==='ocean'?.02:.25,0]); // Arreguay: water labels live in data.js
 W.forEach(([n,x,y,fs,k,r])=>add(x,y,k,`<text class="wl" text-anchor="middle" font-size="${fs}" transform="rotate(${r})" letter-spacing="1">${n}</text>`,'labels'));
-(M.countries||[]).map(c=>[c.n,c.p[0],c.p[1],c.a>1e6?.02:c.a>2e5?.05:.2]).forEach(([n,x,y,k])=>add(x,y,k,`<text class="lbl" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="3" style="fill:#8e8e93">${n.toUpperCase()}</text>`,'labels',{kmax:1.2}));
+(M.countries||[]).map(c=>[c.n,c.p[0],c.p[1],c.a>1e6?.02:c.a>1e5?.05:.2]).forEach(([n,x,y,k])=>add(x,y,k,`<text class="lbl" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="3" style="fill:#8e8e93">${n.toUpperCase()}</text>`,'labels',{kmax:1.2}));
 // county names
 [].forEach(([n,x,y])=>add(x,y,1.5,`<g class="hit" data-place="county|${esc(n.replace(/ County$/,''))}" data-tip="<b>${esc(n)}</b>${TAPW} for county page"><text class="lbl" text-anchor="middle" font-size="11" letter-spacing="2" style="fill:#8f84a6">${n.toUpperCase()}</text></g>`,'counties',{kmax:5}));
 // terrain
@@ -318,6 +319,7 @@ M.ehc.pois.forEach(p=>{const [c,gl]=PI[p.t];add(p.p[0],p.p[1],p.k||(p.n==='East 
 // airports
 const AN={SBX:'Silverbrooks Thompson International',MCK:'Silverbrooks McKay Field International',PSD:'Albanardia City Pierre S. DuPont International'};
 const AZ={SBX:'19010',MCK:'19011',PSD:'19540'};
+(M.airports||[]).forEach(a=>add(a.p[0],a.p[1],.25,`<g class="hit" data-tip="<b>${esc(a.n)}</b>${esc(a.code)} · ${esc(a.icao)}"><circle r="8.5" fill="#6e7fa3" stroke="#fff" stroke-width="1.5"/><text y="3.8" text-anchor="middle" font-size="10" fill="#fff">✈</text><text class="lbl" x="${a.side<0?-12:12}" text-anchor="${a.side<0?'end':'start'}" y="3.8" font-size="11.5" font-weight="700" style="fill:#4a5a80">${esc(a.code)}</text></g>`,'air'));
 Object.entries(M.air).forEach(([k,[x,y]])=>add(x,y,1.3,`<g class="hit" data-tip="<b>${AN[k]}</b>${k}, ZIP ${AZ[k]}"><circle r="8.5" fill="#6e7fa3" stroke="#fff" stroke-width="1.5"/><text y="3.8" text-anchor="middle" font-size="10" fill="#fff">✈</text><text class="lbl" x="${k==='PSD'?12:-12}" y="3.5" text-anchor="${k==='PSD'?'start':'end'}" font-size="10.5" font-weight="700" style="fill:#4d5c7e">${k}</text><text class="lbl" x="${k==='PSD'?12:-12}" y="15" text-anchor="${k==='PSD'?'start':'end'}" font-size="9.5" style="fill:#6e7fa3" data-k2="5">${AN[k]}</text></g>`,'air'));
 M.sbx.runways.forEach(r=>{add(r[0],r[1],5,`<text class="lbl" text-anchor="middle" y="3" font-size="10" font-weight="700" style="fill:#2d2d32">${r[5]}</text>`,'air');add(r[2],r[3],5,`<text class="lbl" text-anchor="middle" y="3" font-size="10" font-weight="700" style="fill:#2d2d32">${r[6]}</text>`,'air');});
 M.mck.runways.forEach(r=>{add(r.p[0],r.p[1],5,`<text class="lbl" text-anchor="middle" y="3" font-size="10" font-weight="700" style="fill:#2d2d32">${r.a}</text>`,'air');add(r.q[0],r.q[1],5,`<text class="lbl" text-anchor="middle" y="3" font-size="10" font-weight="700" style="fill:#2d2d32">${r.b}</text>`,'air');});
@@ -349,7 +351,7 @@ if(M.carscaddon.p.length){const p=M.carscaddon.p;[Math.floor(p.length*.3),Math.f
 const TI=Object.fromEntries(Object.keys(M.towns).map(n=>{const st=(M.stats.towns||{})[n]||{},r=st.rank||3;return [n,[r===1?.03:r===2?.12:.3,r===1?14:12.5,600,'',st.kind||'']];}));
 window.__TZIP=Object.fromEntries(Object.entries(TI).map(([n,v])=>[n,v[3]]));
 const TSIDE={'Whilliker':-1,'Evansville':-1,'Rutherford':-1,'Waterloo':-1,'New Brolin':-1,'Beach City':-1,'Willamette':-1,'Coven':-1,'Hamilton Island':-1};
-Object.entries(TI).forEach(([n,[k,fs,fw,zip,ex]])=>{const [x,y]=T[n];const cap=/capital/i.test(((M.stats.towns||{})[n]||{}).kind||'');const s=TSIDE[n]||1;const KH={'Silverbrooks':9,'Marisfield':12,'Albanardia City':10,'Belwether':12,'Waterloo':12,'Foxford':12,'Rutherford':14,'Whilliker':14,'Evansville':14};const kDot=cap?3.4:Math.max(k*3.2,4.5),kHide=Math.max(kDot*1.8,KH[n]||26);
+Object.entries(TI).forEach(([n,[k,fs,fw,zip,ex]])=>{const [x,y]=T[n];const cap=/capital/i.test(((M.stats.towns||{})[n]||{}).kind||'');const s=((M.stats.towns||{})[n]||{}).side||TSIDE[n]||1;const KH={'Silverbrooks':9,'Marisfield':12,'Albanardia City':10,'Belwether':12,'Waterloo':12,'Foxford':12,'Rutherford':14,'Whilliker':14,'Evansville':14};const kDot=cap?3.4:Math.max(k*3.2,4.5),kHide=Math.max(kDot*1.8,KH[n]||26);
  const mk=cap?`<circle r="6" fill="#fff" stroke="#1c1c1e" stroke-width="2"/><circle r="2.6" fill="#1c1c1e"/>`:n==='Cape Sturgeon'?`<path d="M0,-5 L5,4 L-5,4Z" fill="#1c1c1e"/>`:`<circle r="${fw===400?3:3.8}" fill="${fw===400?'#fff':'#5a5a5f'}" stroke="${fw===400?'#5a5a5f':'#fff'}" stroke-width="1.4"/>`;
  add(x,y,k,`<g class="hit" data-place="town|${esc(n)}" data-tip="<b>${esc(n)}</b>${zip?'ZIP '+esc(zip):''}${ex?(zip?'<br>':'')+esc(ex):''}<br><i>${TAPW} for city page</i>">${mk}<text class="lbl" x="${s*9}" y="4" text-anchor="${s<0?'end':'start'}" font-size="${fs}" font-weight="${fw}" ${fw===400?'font-style="italic"':''}>${esc(n)}</text></g>`,'towns',{kmax:kDot});
  add(x,y,kDot,`<g class="hit" data-place="town|${esc(n)}" data-tip="<b>${esc(n)}</b>${zip?'ZIP '+esc(zip):''}${ex?(zip?'<br>':'')+esc(ex):''}<br><i>${TAPW} for city page</i>"><text class="lbl" x="0" y="4" text-anchor="middle" font-size="${cap?fs+4:fs+1.5}" font-weight="${cap?700:fw}" ${fw===400?'font-style="italic"':''} style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">${esc(n)}</text></g>`,'towns',{kmax:kHide});});
@@ -397,7 +399,7 @@ function cullView(){const mx=vb.w*.3,my=vb.h*.3,x0=vb.x-mx,x1=vb.x+vb.w+mx,y0=vb
 const LAYERS=[['zip','ZIP code zones',false],['counties','Departments',true],['limits','City limits',true],['campus','Colleges',true],['terrain','Mountains & parks',true],['roads','Highways',true],['streets','Streets',true],['subway','Metro',true],['buses','Buses',true],['express','Intercity trains',true],['ferry','Ferries',true],['air','Airports',true],['clubs','Sailing clubs',true],['islands','Island names',true],['pois','Places of interest',true],['schools','Schools (K-12)',true],['offices','Companies & offices',true],['shops','Stores & restaurants',true],['sports','Stadiums & arenas',true],['names','Place names',true]];
 const vis={};const box=document.getElementById('layers');
 // Arreguay: layers with no data yet stay in the list but are hidden from the panel
-const HAS={zip:Object.keys(M.zone).length,counties:Object.keys(M.counties).length,limits:Object.keys(M.limits_land).length,campus:M.campuses.length,terrain:M.peaks.length||M.forest_land.length,roads:M.roads.length,streets:M.street_tiles.length,subway:TX.lines.length,buses:TX.bus.length,express:(M.express||[]).length,ferry:M.bayferries.length+(M.ferries||[]).length,air:Object.keys(M.air).length,clubs:Object.keys(M.clubs).length,islands:M.islands.length,pois:M.pois.length,schools:M.schools.length,offices:(M.extras||[]).length,shops:(M.chains||[]).length,sports:M.venues.length,names:1};
+const HAS={zip:Object.keys(M.zone).length,counties:Object.keys(M.counties).length,limits:Object.keys(M.limits_land).length,campus:M.campuses.length,terrain:M.peaks.length||M.forest_land.length,roads:M.roads.length,streets:M.street_tiles.length,subway:TX.lines.length,buses:TX.bus.length,express:(M.express||[]).length,ferry:M.bayferries.length+(M.ferries||[]).length,air:Object.keys(M.air).length+(M.airports||[]).length,clubs:Object.keys(M.clubs).length,islands:M.islands.length,pois:M.pois.length,schools:M.schools.length,offices:(M.extras||[]).length,shops:(M.chains||[]).length,sports:M.venues.length,names:1};
 LAYERS.forEach(([id,label,on])=>{vis[id]=on;const lab=document.createElement('label');if(!HAS[id])lab.style.display='none';lab.innerHTML=`<input type="checkbox" ${on?'checked':''}> ${label}`;lab.querySelector('input').addEventListener('change',e=>{vis[id]=e.target.checked;update();});box.appendChild(lab);});
 {const ab=document.getElementById('allbtn');const sync=()=>{const any=LAYERS.some(([id])=>vis[id]);ab.textContent=any?'Deselect all':'Select all';};
  box.addEventListener('change',sync);ab.addEventListener('click',()=>{const on=!LAYERS.some(([id])=>vis[id]);LAYERS.forEach(([id],k)=>{vis[id]=on;const cb=box.querySelectorAll('input')[k];if(cb)cb.checked=on;});sync();update();});sync();}
@@ -458,7 +460,7 @@ function refresh(){raf=0;const u=upp(),K=base/u;S.classList.toggle('nonames',vis
 let moveT=0;function moving(){S.classList.add('moving');clearTimeout(moveT);moveT=setTimeout(()=>S.classList.remove('moving'),160);}
 
 let base;
-function reset(){RECT=S.getBoundingClientRect();fit();base=upp();const pw=(HV[2]-HV[0])*.08,ph=(HV[3]-HV[1])*.06;fitBox(HV[0]-pw,HV[1]-ph,HV[2]-HV[0]+2*pw,HV[3]-HV[1]+2*ph);update();}
+function reset(){RECT=S.getBoundingClientRect();fit();base=upp();const pw=(HV[2]-HV[0])*.08,ph=(HV[3]-HV[1])*.06;fitBox(HV[0]-pw,HV[1]-ph,HV[2]-HV[0]+2*pw,HV[3]-HV[1]+2*ph);update();}window.__home=()=>reset();
 const css=document.createElement('style');css.textContent=`.ri{stroke-width:calc(var(--u) * var(--wi))}.ric{stroke-width:calc(var(--u) * (var(--wi) + 2))}.ru{stroke-width:calc(var(--u) * var(--wu))}.ruc{stroke-width:calc(var(--u) * (var(--wu) + 2))}.rs{stroke-width:calc(var(--u) * var(--ws))}.rsc{stroke-width:calc(var(--u) * (var(--ws) + 1.6))}.rw-a{stroke-width:calc(var(--u) * var(--wa))}.rw-ac{stroke-width:calc(var(--u) * (var(--wa) + 1.4))}.rw-s{stroke-width:calc(var(--u) * var(--wst))}.rw-sc{stroke-width:calc(var(--u) * (var(--wst) + 1.2))}.rw-r{stroke-width:calc(var(--u) * var(--wr))}.rw-cl{stroke-width:calc(var(--u) * (var(--wst) + .2))}.rw-m{stroke-width:calc(var(--u) * var(--wm))}.rw-mc{stroke-width:calc(var(--u) * (var(--wm) + 1.6))}.rw-mbc{stroke-width:calc(var(--u) * (var(--wm) + 3))}.rw-rw{stroke-width:calc(var(--u) * var(--wrw))}.rw-tx{stroke-width:calc(var(--u) * var(--wtx))}.rmedu{stroke-width:calc(var(--u) * var(--wu) * .14)}.rmed{stroke-width:calc(var(--u) * var(--wi) * .16)}.rw-bw{stroke-width:calc(var(--u) * (var(--wa) + 1.6))}.rw-bwi{stroke-width:calc(var(--u) * var(--wa))}`;document.head.appendChild(css);
 reset();addEventListener('resize',()=>{const K=base/upp();RECT=S.getBoundingClientRect();fit();base=upp();zoomTo(K);});
 function zoom(f,cx,cy){const nw=Math.max(base*40/ (base) * 1 * (vb.w/ (base/upp()*1) ) ? vb.w*f : vb.w*f, 1);}
@@ -517,7 +519,7 @@ M.campuses.forEach(c=>addI(c.name,c.short+' · college campus',c.c[0],c.c[1],c.a
 M.pavilions.forEach(p=>{addI(p.name,caddrTxt(p.short)+' · '+p.short,p.c[0],p.c[1],60);addI(CADDR[p.short][0],p.name+' · New Brolin, AB 19601',p.c[0],p.c[1],60);});
 const ADDR={NMYC:'1 River Rd, Northmark County 19260 · on the river, east of Victoria',STYC:'12 Bay St, Stepford 19280 · Stepford waterfront',ACSC:'40 Bay St, Stepford 19280 · public sailing center next to Stepford YC',MYC:'2 Harbor St, Marianoe 19320 · Marianoe harbor',EYC:'350 Garfield Ct, Silverbrooks 19006 · Saint-Bruno shore, facing Silverbrooks Harbor',EBYC:'178 10th St, Marisfield 19105 · Carver Point on Elliott Bay',NSC:'20 Riverfront Ln, Silverbrooks 19005 · Finn-Coven Park',SYC:'1 Farsgod Point Rd, Silverbrooks 19009 · Farsgod Point, at the harbor mouth',BWYC:'40 Bayside Ave, Belwether 19540 · on the Belwether waterfront next to Alex Bennett Marina',SBYC:'231 NE Belwether St, Silverbrooks 19001 · end of Hanson Bay Marina',SBCS:'312 SE Foundland St, Silverbrooks 19002',PESC:'17 W Harborshore Dr, Silverbrooks 19003',NEYC:'123 Krugen Blvd, Rutherford 19110',CYC:'731 N Olweicz St, Whilliker 19120','WYC-W':'182 Anderssen St, Waterloo 19201',FYC:'865 Richards Rd, Foxford 19301',HIS:'12 Wilson St, Hamilton Island 19350',ACYC:'17 W Marlow St, Albanardia City 19401',NBYC:'28 S Atlantic Dr, New Brolin 19601','WYC-Wil':'419 Ashton Rd, Willamette 19701',CCS:'10 Appleton Dr, Coven 19750',CSYC:'117 Cape Rd, Arlington 19901'};
 Object.entries(M.clubs).forEach(([id,[x,y]])=>{addI(CLUB[id][0],caddrTxt(id),x,y,60);addI(CADDR[id][0],CLUB[id][0]+' · '+CADDR[id][1]+', AB '+CADDR[id][2],x,y,60);});
-Object.entries(M.air).forEach(([k,[x,y]])=>addI(AN[k],k+(k==='SBX'?' · 1 Thompson Road, 19010':''),x,y,k==='SBX'?14:20));
+(M.airports||[]).forEach(a=>addI(a.n,a.code+' · '+a.icao,a.p[0],a.p[1],2));Object.entries(M.air).forEach(([k,[x,y]])=>addI(AN[k],k+(k==='SBX'?' · 1 Thompson Road, 19010':''),x,y,k==='SBX'?14:20));
 M.sbx.conc.forEach(c=>addI('SBX Concourse '+c.l,'Silverbrooks Thompson International',c.hub[0],c.hub[1],60));
 M.islands.forEach(o=>addI(o.name,'Island',o.x,o.y,o.a>2000?6:14));
 M.peaks.filter(p=>p.n).forEach(p=>addI(p.n,'Peak, '+MT.name,p.x,p.y,10));
@@ -997,13 +999,14 @@ window.mapRoute=(a,b)=>{const f=IDX.find(e=>e.n===a),t=IDX.find(e=>e.n===b);sel.
   (M.nbhd||[]).forEach(([h,t])=>{if(t===n)L.hoods.push(h);});
   return L;}
  const list=(t,a,max=12)=>a.length?`<h3>${t}</h3><ul>${a.slice(0,max).map(x=>`<li>${esc(x)}</li>`).join('')}${a.length>max?`<li>…and ${a.length-max} more</li>`:''}</ul>`:'';
+ const LL=p=>{const q=MT.proj;if(!q)return'—';const lo=(p[0]-q.a)/q.K,la=(2*Math.atan(Math.exp((q.c-p[1])/q.K*Math.PI/180))-Math.PI/2)*180/Math.PI;return Math.abs(la).toFixed(2)+'°'+(la<0?'S':'N')+', '+Math.abs(lo).toFixed(2)+'°'+(lo<0?'W':'E');};
  function town(n){const s=ST.towns[n]||{};const L=townLists(n);const dens=s.pop&&s.area&&s.pop/s.area<25000?s.pop/s.area:null;
   const sc=L.schools,nsch=sc.hs+sc.ms+sc.es+(sc.k12||0)+(sc.prep||0);const c=M.towns[n];
-  return `<h2>${esc(n)}</h2><div class="sub">${esc(s.kind||'Town')}${s.county?' · '+esc(s.county)+' Department':''}${TZIP[n]?' · ZIP '+esc(String(TZIP[n]).replace(/\s*\(.*\)/,'')):''}</div>
+  return `<h2>${esc(n)}</h2><div class="sub">${esc(s.kind||'Town')}${s.county?' · '+esc(s.county)+(MT.unit==null?' Department':MT.unit):''}${TZIP[n]?' · ZIP '+esc(String(TZIP[n]).replace(/\s*\(.*\)/,'')):''}</div>
   <div class="grid"><div class="st"><b>${fmt(s.pop)}</b><span>Population${s.rank?` · #${s.rank} in country`:''}</span></div>
   <div class="st"><b>${dens?fmt(dens):'—'}</b><span>People per km²</span></div>
   <div class="st"><b>${s.area&&dens?s.area+' km²':'—'}</b><span>Land area</span></div>
-  <div class="st"><b>${nsch}</b><span>K-12 schools on map</span></div></div>
+  <div class="st"><b style="font-size:14px">${LL(c)}</b><span>Coordinates</span></div></div>
   ${s.cmp?`<div class="cmp"><b>Real-world comparison:</b> ${esc(s.cmp)}</div>`:''}
   ${nsch?`<h3>Schools</h3><div>${sc.hs} high · ${sc.ms} middle · ${sc.es} elementary${sc.k12?` · ${sc.k12} K-12`:''}${sc.prep?` · ${sc.prep} private`:''}</div>`:''}
   ${list('Colleges',L.colleges)}${list('Neighborhoods',L.hoods,20)}${list('Places',L.places)}${list('Parks',L.parks,8)}${list('Sailing clubs',L.clubs)}
@@ -1026,7 +1029,7 @@ window.mapRoute=(a,b)=>{const f=IDX.find(e=>e.n===a),t=IDX.find(e=>e.n===b);sel.
   <div class="st"><b>${fmt(s.area)} km²</b><span>Land area</span></div>
   ${Object.keys(M.counties).length?`<div class="st"><b>${Object.keys(M.counties).length}</b><span>${MT.divisions||'Departments'}</span></div>`:''}</div>
   ${s.cmp?`<div class="cmp"><b>Real-world comparison:</b> ${esc(s.cmp)}</div>`:''}
-  ${cs.length?`<h3>Departments</h3><ul>${cs.map(c=>`<li><a data-place="county|${esc(c)}">${esc(c)}</a> · ${fmt(ST.counties[c].pop)}</li>`).join('')}</ul>`:''}
+  ${cs.length?`<h3>${MT.divisions||'Departments'}</h3><ul>${cs.map(c=>`<li><a data-place="county|${esc(c)}">${esc(c)}</a> · ${fmt(ST.counties[c].pop)}</li>`).join('')}</ul>`:''}
   <div class="note">Population figures aren't set yet unless shown.</div>`;}
  const clubCard=id=>{const C=window.__CLUB[id]||[id,''];const I=window.__CLUBINFO;const w=I.info.WEB[id]||'';const p=(window.M||M).clubs[id];const ad=(typeof caddrTxt==='function'?caddrTxt(id):'');
  return `<div class="clubcard"><img class="cb" src="${window.__BURGEE(id)}" alt="${esc(C[0])} burgee"><div class="kick">${esc(I.kind(id))}</div><h2>${esc(C[0])}</h2>${ad?`<p>${esc(ad)}</p>`:''}<div class="cbtns"><a class="cbtn" href="${window.SITE_BASE||'../'}${I.dir(id)}/">Website${w?` · ${esc(w)}`:''}</a>${p?`<button class="cbtn o" data-go="${p[0]},${p[1]}">Show on map</button>`:''}</div></div>`;};
@@ -1064,6 +1067,7 @@ window.__openPlace=(t,n)=>{if(matchMedia('(max-width:640px), (max-height:500px)'
 // LI shows every word on the map in Lishian, using M.names_li (built from tools/lishian_ui.json).
 // Phrases are swapped longest first, whole words only; EN puts the original text back.
 (function(){
+ if(!MT.lang){document.title=MT.name+' Map';return;} // no second language yet
  const LI=M.names_li||{};const KEYS=Object.keys(LI).sort((a,b)=>b.length-a.length);
  const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const RX=KEYS.length?new RegExp('(?<![\\p{L}\\d])('+KEYS.map(reEsc).join('|')+')(?![\\p{L}\\d])','gu'):null;
@@ -1080,7 +1084,7 @@ const UK='<svg viewBox="15 0 30 30" aria-hidden="true"><clipPath id="ukt"><path 
 #langsw .fl{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
 #langsw .fl svg{width:100%;height:100%;display:block}`;document.head.appendChild(st);
  const box=document.createElement('div');box.className='card';box.id='langsw';box.setAttribute('role','radiogroup');box.setAttribute('aria-label','Map language');
- box.innerHTML=`<button type="button" data-l="en" role="radio"><span class="fl">${UK}</span>EN</button><button type="button" data-l="li" role="radio"><span class="fl">${LS}</span>LI</button>`;
+ box.innerHTML=`<button type="button" data-l="en" role="radio"><span class="fl">${UK}</span>EN</button><button type="button" data-l="li" role="radio"><span class="fl">${LS}</span>${MT.lang}</button>`;
  document.body.appendChild(box);
  const place=()=>{const pn=document.getElementById('panel'),tt=document.getElementById('title');const pr=pn&&pn.getBoundingClientRect();
   if(innerWidth>640&&pr&&pr.top<120){box.style.top=(pr.top)+'px';box.style.right=(innerWidth-pr.left+10)+'px';}
@@ -1105,4 +1109,18 @@ const UK='<svg viewBox="15 0 30 30" aria-hidden="true"><clipPath id="ukt"><path 
  obs.observe(document.body,{childList:true,subtree:true,characterData:true});
  let saved='en';try{saved=localStorage.getItem(MT.key+'-lang')||'en';}catch(_){}
  set('en');if(saved==='li')set('li');setTimeout(place,50);place();
+})();
+
+// ---------- light / dark and "show the whole country" buttons ----------
+(function(){
+ const z=document.getElementById('zoom'),R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+ const mk=(id,label,html)=>{const b=document.createElement('button');b.id=id;b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML=html;z.appendChild(b);return b;};
+ const h=mk('zhome','Show all of '+MT.name,'⌂'),t=mk('ztheme','Light or dark','◐');
+ h.onclick=()=>window.__home&&window.__home();
+ let m='auto';try{m=localStorage.getItem(MT.key+'-theme')||'auto';}catch(_){}
+ const set=()=>{R.dataset.theme=m==='auto'?(mq.matches?'dark':'light'):m;};
+ t.onclick=()=>{m=R.dataset.theme==='dark'?'light':'dark';set();try{localStorage.setItem(MT.key+'-theme',m);}catch(_){}};
+ mq.addEventListener('change',set);set();
+ document.querySelector('#title b').textContent=MT.name;document.querySelector('#title span').textContent=MT.official;
+ document.getElementById('map').setAttribute('aria-label','Map of '+MT.name);
 })();
