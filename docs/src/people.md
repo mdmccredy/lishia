@@ -16,7 +16,6 @@ Lishia is an Atlantic, French-leaning Romance country squeezed between France an
 | Spanish Habsburg union | 1580 to 1640 | A national day from the revolt that ended it; distrust of Madrid |
 | Colonial empire (Alzavora, Arreguay) | to 1862 | Pride mixed with discomfort; family ties across the Atlantic |
 | Emigrants | 1840s to 1890s | Diaspora communities abroad; a culture of leaving and coming back |
-| Dictatorship | to 1976 | Older generations who remember it; strong views on politics |
 | EU era | 1986 on | Euro, open borders, young people working in France and beyond |
 
 ## How Lishians talk
@@ -58,7 +57,7 @@ Open. Likely rivalries \[suggestions\]: Jagrèce vs Ôregua (capital vs port cit
 
 ## Values and tensions
 
-Suggestions: colonial guilt vs pride; the dictatorship’s memory; regions vs the capital; young people leaving for France.
+Suggestions: colonial guilt vs pride; regions vs the capital; young people leaving for France.
 
 ## Open questions
 
